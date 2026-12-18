@@ -16,13 +16,7 @@
 
 ## 🎬 Watch the 55-second tour
 
-<p align="center">
-  <a href="https://github.com/jina-khazraei/pulse/raw/main/docs/pulse-demo.mp4">
-    <img src="docs/video-preview.jpg" alt="Watch the Pulse demo video" width="80%">
-  </a>
-  <br>
-  <sub>Click to play (with sound and captions)</sub>
-</p>
+https://github.com/user-attachments/assets/c0731d85-84bf-4f80-bd65-ef93e15bcb25
 
 <br>
 
