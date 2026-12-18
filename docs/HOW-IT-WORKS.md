@@ -28,7 +28,7 @@ Accuracy tips shown in the app: shoot from above, keep a fork or hand in frame f
 
 - **Adding a video**: in TikTok or YouTube tap **Share → Copy link**, then open the Workouts tab. Pulse notices you copied something and shows a **Paste** button. It's the system Paste button, so iOS doesn't ask "Allow Paste?". You can also tap **+** and paste the link.
 - **Instagram** doesn't let other apps read its posts (no caption, no cover). Copy the link as usual; Pulse then asks for a screenshot of the video with its caption showing. The AI reads the screenshot and it becomes the cover. The same screenshot option works for a private or deleted TikTok.
-- **Sharing straight from TikTok's share menu** to Pulse needs a share extension, which Expo Go can't have. It becomes possible with a standalone build (step 8).
+- **Sharing straight from the share menu**: in the iPhone build from TestFlight (setup step 9) or a new Android APK, tap **Share** in TikTok, YouTube or Instagram and pick **Pulse**. Pulse opens Add workout with the link filled in. Expo Go can't have a share extension, so there you copy the link instead.
 - **The checklist**: when the caption gives sets, reps or times, Pulse uses them. When it doesn't, the AI suggests beginner-friendly numbers and marks them **guess**. Tap the pencil on a video to change anything, including the category.
 - **Calories**: each move uses its MET value, how long it takes (sets × reps × seconds per rep, doubled for "each side") and your latest weight, counted as *net* calories like other exercise. Rest between sets isn't counted. Short home videos burn modest amounts, often 20–40 kcal for a 4-move routine.
 - Ticked moves are saved as exercise in the diary, so they count toward the day and show under **Exercise**. Removing one there unticks it. Every day starts unticked.
@@ -101,5 +101,4 @@ npx expo-doctor       # checks dependency versions
 
 ## Ideas for next steps
 
-- Share videos straight from TikTok's and Instagram's share menu (needs a standalone build with a share extension)
 - Apple Health sync for steps and workouts (needs a development build, not Expo Go)

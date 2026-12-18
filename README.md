@@ -98,7 +98,7 @@ And there's more:
 
 Needs Android 8 or newer. Steps come from **Health Connect**.
 
-On **iPhone**, Pulse runs through the free Expo Go app. See the [setup guide](docs/SETUP.md).
+On **iPhone**, Pulse runs through the free Expo Go app, or as its own app through TestFlight with an Apple Developer account. See the [setup guide](docs/SETUP.md).
 
 <br>
 

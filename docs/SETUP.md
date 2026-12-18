@@ -127,15 +127,34 @@ The Android app downloads the update when opened and uses it from the next launc
 
 `android.package` in `app.json` is `com.jina.pulse`. If you ever publish on Google Play, that name can't change afterwards.
 
-## 9. Install it as a real iPhone app (optional)
+## 9. Install it as a real iPhone app with TestFlight (optional)
 
-Expo Go is perfect while building. To install Pulse as its own app with its own icon, or publish it on the App Store, you need an **Apple Developer Program** membership. Expo's cloud service can then build the iOS app for you without a Mac:
+Expo Go is perfect while building. A real iPhone build gives Pulse its own icon and lets you share videos straight from TikTok, YouTube or Instagram to Pulse. Expo's servers build it, so no Mac or Xcode is needed. You install it on your iPhone through Apple's **TestFlight** app.
 
-```bash
-npx eas-cli@latest login
-npx eas-cli@latest build:configure
-npx eas-cli@latest build --platform ios
-npx eas-cli@latest submit --platform ios      # uploads to TestFlight / App Store Connect
-```
+**What you need first**
 
-Change `ios.bundleIdentifier` in `app.json` (currently `com.yourname.pulse`) to something unique first.
+- An **Apple Developer Program** membership (99 USD a year) at [developer.apple.com/programs](https://developer.apple.com/programs/). Your Apple Account needs two-factor authentication. Approval can take up to two days.
+- The **TestFlight** app from the App Store on your iPhone.
+- Steps 3–7 done. The iPhone build uses the same EAS environment variables as the Android APK.
+
+**Build and upload**
+
+1. Build Pulse for the App Store and send it to TestFlight in one go:
+
+   ```bash
+   npx eas-cli@latest build --platform ios --profile production --auto-submit
+   ```
+
+   Sign in with your Apple Account when asked and enter the two-factor code. Answer **Yes** whenever it offers to create or reuse something for you (distribution certificate, provisioning profiles, push notification key, App Store Connect API key). EAS sets up two targets: the app (`com.jina.pulse`) and its share extension (`com.jina.pulse.expo-sharing-extension`), plus the app group `group.com.jina.pulse` that links them.
+2. The first time, EAS creates the app in **App Store Connect** and asks for a name. The name must be unique on the whole App Store, so if **Pulse** is taken, try something like **Pulse: Calorie Tracker**. You can change it later.
+3. The build takes roughly 15–40 minutes, then Apple processes the upload for another 5–30 minutes. You get an email when it's ready.
+4. In [App Store Connect](https://appstoreconnect.apple.com) open **Apps → Pulse → TestFlight → Internal Testing**, create a group, and add yourself (and up to 100 people on your team). Internal testers don't need Apple's review.
+5. On the iPhone, open the TestFlight invitation email or the TestFlight app and tap **Install**.
+
+**Sharing to Pulse**: in TikTok, YouTube or Instagram tap **Share**, then **More** (the three dots) at the end of the app row, and pick **Pulse**. The first time, you can tap **Edit** there and add Pulse to your favourites. Pulse opens on **Add workout** with the link filled in.
+
+**Updates:** the iPhone app follows the same `main` update branch, so the `eas-cli update` command from step 8 updates it too. Only native changes (new permissions or native libraries) need a new build. Run the same build command again; EAS raises the build number by itself.
+
+**Before a public App Store release** (not needed for TestFlight with your own team): Apple asks for a privacy policy link, screenshots, and a way to delete your account inside the app.
+
+`ios.bundleIdentifier` in `app.json` is `com.jina.pulse`, the same as on Android. Once the app is on the App Store it can't change. If Apple says the ID is already in use, change it in `app.json` before the first build.
